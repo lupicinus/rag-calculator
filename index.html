@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>나만의 계산기</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    input { width: 100px; margin: 5px; }
+    button { margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<h2>제련 계산기 (참고용)</h2>
+
+재료 가격: <input id="price" type="number"><br>
+성공 확률(%): <input id="rate" type="number"><br>
+
+<button onclick="calc()">계산</button>
+
+<p id="result"></p>
+
+<script>
+function calc() {
+  const price = Number(document.getElementById("price").value);
+  const rate = Number(document.getElementById("rate").value) / 100;
+
+  if (rate <= 0) {
+    alert("확률을 입력하세요");
+    return;
+  }
+
+  const expected = price / rate;
+  document.getElementById("result").innerText =
+    "기대 비용: " + expected.toLocaleString() + " 제니";
+}
+</script>
+
+</body>
+</html>
